@@ -3,7 +3,7 @@ package service;
 import model.Food;
 
 public class ShoppingCart {
-    Food[] food;
+    private Food[] food;
 
     public ShoppingCart(Food[] food){
         this.food = food;
@@ -11,8 +11,8 @@ public class ShoppingCart {
 
     public double amountWithoutDiscount(){
         double result = 0;
-        for (int i = 0; i < food.length; i++) {
-            result = result + (food[i].getAmount() * food[i].getPrice());
+        for (Food foodItem: food) {
+            result += (foodItem.getAmount() * foodItem.getPrice());
         }
         return result;
     }
@@ -20,17 +20,17 @@ public class ShoppingCart {
     public double amountWithDiscount(){
         double result = 0;
 
-        for (int i = 0; i < food.length; i++) {
-            result = result + (food[i].getAmount() * food[i].getPrice() * discount(food[i]));
+        for (Food foodItem: food) {
+            result += foodItem.getAmount() * foodItem.getPrice() * discount(foodItem);
         }
         return result;
     }
 
     public double amountVegWithoutDiscount(){
         double result = 0;
-        for (int i = 0; i < food.length; i++) {
-            if (food[i].isVegetarian()) {
-                result = result + (food[i].getAmount() * food[i].getPrice());
+        for (Food foodItem: food) {
+            if (foodItem.isVegetarian()) {
+                result += foodItem.getAmount() * foodItem.getPrice();
             }
         }
         return result;
@@ -38,7 +38,7 @@ public class ShoppingCart {
 
     public double discount(Food food){
         if (food.getDiscount() != 0){
-            return food.getDiscount() * 0.01;
+            return 1 - (food.getDiscount() * 0.01);
         }else{
             return 1;
         }

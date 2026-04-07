@@ -6,7 +6,7 @@ public abstract class Food implements Discountable {
   protected double price;
   protected boolean isVegetarian;
 
-    Food(int amount, double price, boolean isVegetarian){
+    protected Food(int amount, double price, boolean isVegetarian){
         setAmount(amount);
         setPrice(price);
         setVegetarian(isVegetarian);
